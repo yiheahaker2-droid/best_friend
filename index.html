@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Best Friend</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: white;
+    overflow: hidden;
+    transition: 0.8s ease;
+}
+
+.pinkMode {
+    background: linear-gradient(135deg, #ff9a9e, #fecfef, #ff6ec4);
+}
+
+.container {
+    margin-top: 60px;
+    position: relative;
+    z-index: 2;
+}
+
+.glow {
+    color: #00c3ff;
+    text-shadow: 0 0 10px #00c3ff, 0 0 25px #00c3ff;
+}
+
+button {
+    padding: 12px 30px;
+    font-size: 18px;
+    background: #00c3ff;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    color: black;
+    margin-top: 20px;
+}
+
+button:hover {
+    background: #0099cc;
+}
+
+.hidden {
+    display: none;
+    margin-top: 30px;
+    white-space: pre-line;
+}
+
+/* خلفية GIF */
+.bgGif {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    display: none;
+}
+
+/* ورود */
+.rose {
+    position: fixed;
+    top: -50px;
+    font-size: 22px;
+    animation: fall linear infinite;
+    z-index: 1;
+}
+
+@keyframes fall {
+    to { transform: translateY(110vh); }
+}
+
+/* كلمة leader */
+.leaderText {
+    position: fixed;
+    color: #ff1493;
+    font-weight: bold;
+    font-size: 20px;
+    pointer-events: none;
+    animation: pop 1s ease forwards;
+    z-index: 9999;
+}
+
+@keyframes pop {
+    0% { transform: scale(0.5); opacity: 0; }
+    50% { transform: scale(1.2); opacity: 1; }
+    100% { transform: scale(1); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- خلفية شباب يتحاضنون -->
+<img class="bgGif" id="bg"
+src="https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3ZzFieTFoNzNzemdibDF5MWxudzRudnJrOGZtaWp1aDJibHVybW42aiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/hogmU21j5zNCztUmfa/giphy.gif">
+
+<div class="container">
+
+<h1 class="glow">منو افضل صديق الي ؟</h1>
+
+<button onclick="showAnswer()">كشف</button>
+
+<div id="answer" class="hidden"></div>
+
+</div>
+
+<script>
+
+const textContent = `
+يـاعــزة الـنـفسِ كــونــي فـي الــعــلا قــمــرًا
+فـالـعــيـش دونـكِ مـثـل الـغـسـن إن مـالا
+مـا قـيـمـة الـمـرءِ إن ضـاعـت ڪـرامـتهُ
+فـفـضـل الـڪرامـه‍ يـعـلَو الــجــاه والــمــلا.
+
+العز  يبقى والصداقة توافيق
+ياحظ من خاوى الوجيه الكريمه
+
+لوطاحت أسواق الذهب والصناديق
+ما طاح سوق  أهل الوفاء والعزيمه
+
+اكيد يوسف 🔥
+`;
+
+function showAnswer() {
+
+    document.body.classList.add("pinkMode");
+    document.getElementById("bg").style.display = "block";
+
+    const answerDiv = document.getElementById("answer");
+    answerDiv.style.display = "block";
+    answerDiv.innerHTML = "";
+
+    typeWriter(answerDiv, textContent, 30);
+
+    for (let i = 0; i < 30; i++) {
+        let rose = document.createElement("div");
+        rose.className = "rose";
+        rose.innerHTML = "🌹";
+        rose.style.left = Math.random() * 100 + "vw";
+        rose.style.animationDuration = (3 + Math.random() * 4) + "s";
+        document.body.appendChild(rose);
+    }
+}
+
+function typeWriter(element, text, speed) {
+    let i = 0;
+    function typing() {
+        if (i < text.length) {
+            element.innerHTML += text.charAt(i);
+            i++;
+            setTimeout(typing, speed);
+        }
+    }
+    typing();
+}
+
+document.addEventListener("click", function(e) {
+    let span = document.createElement("span");
+    span.className = "leaderText";
+    span.innerText = "leader";
+    span.style.left = e.clientX + "px";
+    span.style.top = e.clientY + "px";
+    document.body.appendChild(span);
+
+    setTimeout(() => {
+        span.remove();
+    }, 1000);
+});
+
+</script>
+
+</body>
+</html>
